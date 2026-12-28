@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "controller.h"
+#include "configsync.h"
 
 #include <QApplication>
 #include <QDBusConnection>
@@ -48,7 +49,7 @@ private slots:
         KConfigGroup group(&kde, "NightColor");
         group.writeEntry("Active", true);
         group.writeEntry("NightTemperature", 1300);
-        QVERIFY(kde.syncNow());
+        QVERIFY(syncConfig(kde));
         Controller controller(false, file, QDateTime(QDate(2026, 12, 24), QTime(21, 45)));
         controller.refresh();
         QCOMPARE(controller.state().value("temperature").toInt(), 4500);
@@ -86,7 +87,7 @@ private slots:
         KConfigGroup group(&kde, "NightColor");
         group.writeEntry("Active", true);
         group.writeEntry("NightTemperature", 1300);
-        QVERIFY(kde.syncNow());
+        QVERIFY(syncConfig(kde));
         Controller controller(false, "panel-kwinrc", QDateTime(QDate(2026, 12, 24), QTime(21, 45)));
         controller.refresh();
         QCOMPARE(controller.state().value("temperature").toInt(), 4500);

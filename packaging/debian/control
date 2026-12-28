@@ -15,7 +15,7 @@ Build-Depends: debhelper-compat (= 13),
                dbus-daemon,
                libkf6config-bin,
                qml6-module-org-kde-kirigami,
-               qml6-module-org-kde-qqc2desktopstyle | qml6-module-org-kde-qqc2-desktop-style
+               qml6-module-org-kde-desktop
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 Homepage: https://github.com/52mario72/modular-night-light
@@ -33,7 +33,7 @@ Depends: ${shlibs:Depends},
          qml6-module-qtquick-layouts,
          qml6-module-qtquick-window,
          qml6-module-org-kde-kirigami,
-         qml6-module-org-kde-qqc2desktopstyle | qml6-module-org-kde-qqc2-desktop-style
+         qml6-module-org-kde-desktop
 Recommends: systemsettings (>= 4:6.8~)
 Description: multi-phase Night Light scheduler for KDE Plasma
  LuzRoja schedules several KDE Plasma Night Light temperatures over the

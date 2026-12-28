@@ -11,7 +11,7 @@ optdepends=('systemsettings: Modular Night Light entry in Display & Monitor')
 makedepends=('cmake' 'ninja' 'qt6-tools')
 checkdepends=('dbus')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('e83ae5961bec76a3f32c7b1b2957a618cc422f087f56e1e3580bd3663dc6f3ba')
+sha256sums=('0bb4bb9a33f2a75632cf162b5b8b019f0340c7ccd7b285811ff5cff28cdc0a37')
 
 build() {
     cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \

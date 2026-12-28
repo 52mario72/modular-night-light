@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "controller.h"
+#include "configsync.h"
 
 #include <KConfigGroup>
 #include <QCoreApplication>
@@ -178,19 +179,19 @@ bool Controller::apply(int temperature, const KdeState &kde)
     // Persist recovery before touching KWin. Previous covers interruption between the two syncs.
     saved.writeEntry("Previous", kde.night);
     saved.writeEntry("Applied", temperature);
-    if (!m_settings->syncNow()) {
+    if (!syncConfig(*m_settings)) {
         m_settings->reparseConfiguration();
         return setError(tr("Could not save KDE's recovery backup."));
     }
 
     group.writeEntry("Mode", constant, KConfig::Notify);
     group.writeEntry("NightTemperature", temperature, KConfig::Notify);
-    if (!m_kwin->syncNow()) {
+    if (!syncConfig(*m_kwin)) {
         m_kwin->reparseConfiguration();
         return setError(tr("Could not apply the temperature in KWin."));
     }
     saved.deleteEntry("Previous");
-    if (!m_settings->syncNow()) {
+    if (!syncConfig(*m_settings)) {
         return setError(tr("Could not confirm the applied temperature."));
     }
     return true;
@@ -224,12 +225,12 @@ bool Controller::releaseKde()
             group.revertToDefault("NightTemperature", KConfig::Notify);
         }
     }
-    if (!m_kwin->syncNow()) {
+    if (!syncConfig(*m_kwin)) {
         m_kwin->reparseConfiguration();
         return setError(tr("Could not return control to KDE."));
     }
     saved.deleteGroup();
-    if (!m_settings->syncNow()) {
+    if (!syncConfig(*m_settings)) {
         m_settings->reparseConfiguration();
         return setError(tr("Could not close KDE's recovery record."));
     }
@@ -340,7 +341,7 @@ void Controller::refresh()
         if (m_kde.night != expected && m_kde.night != saved.readEntry("Previous", expected)) {
             saved.writeEntry("Night", m_kde.night);
             saved.writeEntry("HadNight", KConfigGroup(m_kwin, nightColor).hasKey("NightTemperature"));
-            if (!m_settings->syncNow()) {
+            if (!syncConfig(*m_settings)) {
                 m_settings->reparseConfiguration();
                 setError(tr("Could not save KDE's new temperature."));
                 return;
@@ -500,7 +501,7 @@ QVariantMap Controller::previewFor() const
 
 void Controller::changed()
 {
-    if (!m_dryRun && !m_settings->syncNow()) {
+    if (!m_dryRun && !syncConfig(*m_settings)) {
         m_error = tr("Could not save LuzRoja's settings.");
     }
     refresh();
