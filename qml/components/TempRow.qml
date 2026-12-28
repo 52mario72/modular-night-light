@@ -55,7 +55,7 @@ RowLayout {
             onTriggered: row.finish()
         }
         ToolTip.visible: hovered && row.previewOnly
-        ToolTip.text: "Solo vista previa. Desmarca «Usar temperaturas de KDE» para guardar cambios."
+        ToolTip.text: qsTr("Preview only. Uncheck “Use KDE temperatures” to save changes.")
     }
     Label {
         id: readout

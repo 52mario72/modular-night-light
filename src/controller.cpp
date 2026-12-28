@@ -23,7 +23,6 @@ const auto nightColor = QStringLiteral("NightColor");
 const auto constant = QStringLiteral("Constant");
 const auto recovery = QStringLiteral("Recovery");
 const auto appId = QStringLiteral("io.github.luzroja.LuzRoja");
-const auto es = QLocale(QLocale::Spanish, QLocale::Spain);
 
 // Retain the original group name so existing weekday schedules work without rewriting user files.
 const auto scheduleGroup = QStringLiteral("weekday");
@@ -168,7 +167,7 @@ bool Controller::apply(int temperature, const KdeState &kde)
     KConfigGroup group(m_kwin, nightColor);
     KConfigGroup saved(m_settings, recovery);
     if (group.isEntryImmutable("Mode") || group.isEntryImmutable("NightTemperature")) {
-        return setError(QStringLiteral("KDE tiene bloqueados los ajustes de Luz nocturna."));
+        return setError(tr("KDE has locked the Night Light settings."));
     }
     if (!saved.exists()) {
         saved.writeEntry("Mode", kde.mode);
@@ -181,18 +180,18 @@ bool Controller::apply(int temperature, const KdeState &kde)
     saved.writeEntry("Applied", temperature);
     if (!m_settings->syncNow()) {
         m_settings->reparseConfiguration();
-        return setError(QStringLiteral("No se pudo guardar la copia de recuperación de KDE."));
+        return setError(tr("Could not save KDE's recovery backup."));
     }
 
     group.writeEntry("Mode", constant, KConfig::Notify);
     group.writeEntry("NightTemperature", temperature, KConfig::Notify);
     if (!m_kwin->syncNow()) {
         m_kwin->reparseConfiguration();
-        return setError(QStringLiteral("No se pudo aplicar la temperatura en KWin."));
+        return setError(tr("Could not apply the temperature in KWin."));
     }
     saved.deleteEntry("Previous");
     if (!m_settings->syncNow()) {
-        return setError(QStringLiteral("No se pudo confirmar la temperatura aplicada."));
+        return setError(tr("Could not confirm the applied temperature."));
     }
     return true;
 }
@@ -227,12 +226,12 @@ bool Controller::releaseKde()
     }
     if (!m_kwin->syncNow()) {
         m_kwin->reparseConfiguration();
-        return setError(QStringLiteral("No se pudo devolver el control a KDE."));
+        return setError(tr("Could not return control to KDE."));
     }
     saved.deleteGroup();
     if (!m_settings->syncNow()) {
         m_settings->reparseConfiguration();
-        return setError(QStringLiteral("No se pudo cerrar el registro de recuperación de KDE."));
+        return setError(tr("Could not close KDE's recovery record."));
     }
     return true;
 }
@@ -275,7 +274,7 @@ Schedule::Profile Controller::effectiveProfile(QDate night, QString *warning) co
                                         : m_nightTime.sunset(night);
     if (!sunset || !sunset->isValid()) {
         if (warning) {
-            *warning = QStringLiteral("Sin previsión de puesta de sol. Se usa la hora propia.");
+            *warning = tr("No sunset forecast is available. Using the custom time.");
         }
         return profile;
     }
@@ -283,8 +282,8 @@ Schedule::Profile Controller::effectiveProfile(QDate night, QString *warning) co
     const auto end = sunrise(night).value_or(Schedule::localTime(night, profile.end));
     if (minute < 0 || *sunset >= end || (profile.phases.size() > 1 && minute >= profile.phases[1].minute)) {
         if (warning) {
-            *warning = QStringLiteral("La puesta de sol (%1) queda fuera del intervalo de la fase 1. "
-                "Se mantiene su hora propia (%2).")
+            *warning = tr("Sunset (%1) falls outside phase 1's range. "
+                "Its custom time (%2) is kept.")
                 .arg(clockText(*sunset), Schedule::formatTime(profile.phases.first().minute));
         }
         return profile;
@@ -343,7 +342,7 @@ void Controller::refresh()
             saved.writeEntry("HadNight", KConfigGroup(m_kwin, nightColor).hasKey("NightTemperature"));
             if (!m_settings->syncNow()) {
                 m_settings->reparseConfiguration();
-                setError(QStringLiteral("No se pudo guardar la nueva temperatura de KDE."));
+                setError(tr("Could not save KDE's new temperature."));
                 return;
             }
         }
@@ -353,7 +352,7 @@ void Controller::refresh()
                 KConfigGroup(m_settings, QStringLiteral("General")).writeEntry("Active", false);
             }
             if (releaseKde() && changedOutside) {
-                m_error = QStringLiteral("KDE cambió sus ajustes de Luz nocturna. LuzRoja se ha pausado.");
+                m_error = tr("KDE changed its Night Light settings. LuzRoja has been paused.");
             }
             m_kde = readKde();
         }
@@ -377,7 +376,7 @@ void Controller::refresh()
             nextTemp = Schedule::temperature(profile, nextIndex, dayTemperature(), nightTemperature());
         } else {
             next = tonight->window.end;
-            nextLabel = QStringLiteral("Día");
+            nextLabel = Schedule::label(-1);
         }
     } else {
         for (int days = 0; days <= 7 && !next.isValid(); ++days) {
@@ -391,44 +390,46 @@ void Controller::refresh()
         }
     }
 
-    QString control = QStringLiteral("KDE tiene el control");
+    QString control = tr("KDE has control");
+    bool controlled = false;
     if (m_dryRun) {
-        control = QStringLiteral("Simulación · KDE no se modifica");
+        control = tr("Simulation · KDE is not modified");
     } else if (m_editingKde) {
-        control = QStringLiteral("KDE controla la pantalla mientras editas Luz nocturna");
+        control = tr("KDE controls the screen while you edit Night Light");
     } else if (m_active && !m_kde.active) {
-        control = QStringLiteral("Luz nocturna está desactivada en KDE");
+        control = tr("Night Light is disabled in KDE");
     } else if (m_active && m_followKde && !tonight) {
         releaseKde();
-        control = QStringLiteral("Esperando el horario de KDE");
+        control = tr("Waiting for KDE's schedule");
     } else if (m_active) {
         if ((saved.exists() && saved.readEntry("Applied", -1) == target && m_kde.mode == constant && m_kde.night == target) || apply(target, m_kde)) {
-            control = QStringLiteral("LuzRoja controla la temperatura");
+            control = tr("LuzRoja controls the temperature");
+            controlled = true;
         } else {
-            control = QStringLiteral("Error al aplicar el cambio");
+            control = tr("Failed to apply the change");
         }
     }
 
-    const auto dateText = !next.isValid() ? QStringLiteral("Sin próximo cambio")
-        : (next.date() == at.date() ? QStringLiteral("Hoy") : es.toString(next.date(), QStringLiteral("dddd")))
+    const auto dateText = !next.isValid() ? tr("No upcoming change")
+        : (next.date() == at.date() ? tr("Today") : QLocale::system().toString(next.date(), QStringLiteral("dddd")))
             + QStringLiteral(" · ") + clockText(next);
     m_state = {
         {"active", m_active}, {"dryRun", m_dryRun}, {"scheduleMode", m_followKde ? "kde" : "own"},
-        {"scheduleModeLabel", m_followKde ? "Amanecer de KDE" : "Horario propio"}, {"useKdeTemps", m_useKdeTemps},
+        {"scheduleModeLabel", m_followKde ? tr("KDE sunrise") : tr("Custom schedule")}, {"useKdeTemps", m_useKdeTemps},
         {"customDayTemp", m_customDay}, {"customNightTemp", m_customNight},
         {"kdeDayTemp", kelvin(m_kde.day)}, {"kdeNightTemp", kelvin(saved.readEntry("Night", m_kde.night))},
         {"dayColor", Schedule::color(dayTemperature())}, {"temperature", target}, {"tempColor", Schedule::color(target)},
         {"label", Schedule::label(index)}, {"nightDay", night.toString(Qt::ISODate)},
-        {"nightDayName", es.toString(night, QStringLiteral("dddd"))}, {"inWindow", index >= 0},
+        {"nightDayName", QLocale::system().toString(night, QStringLiteral("dddd"))}, {"inWindow", index >= 0},
         {"phaseIndex", index}, {"nextChangeLabel", dateText}, {"nextChangeIn", QString{}},
         {"nextLabel", nextLabel}, {"nextTemperature", nextTemp}, {"nextTempColor", Schedule::color(nextTemp)},
-        {"control", m_active && control.startsWith(QStringLiteral("LuzRoja")) ? "controlled" : "idle"},
+        {"control", controlled ? "controlled" : "idle"},
         {"controlLabel", control}, {"message", m_error}, {"messageKind", "warning"},
         {"autostart", m_autostart}, {"version", QCoreApplication::applicationVersion()},
         {"editingKde", m_editingKde}, {"ownsKde", saved.exists() && !m_dryRun},
         {"kdeLiveAvailable", true}, {"kdeLiveEnabled", m_kde.active},
         {"kdeLiveTarget", kelvin(readKde().night)}, {"kdeLiveColor", Schedule::color(readKde().night)},
-        {"kdeLiveModeLabel", readKde().mode == constant ? "Constante" : "Según el ciclo día/noche"},
+        {"kdeLiveModeLabel", readKde().mode == constant ? tr("Constant") : tr("Follows the day/night cycle")},
     };
     // Noon advances the profile/preview anchor even when the next phase is later.
     const auto noon = Schedule::localTime(night.addDays(1), 0);
@@ -467,7 +468,7 @@ QVariantMap Controller::previewFor() const
         if (!preview) {
             if (const auto dawn = sunrise(date)) {
                 return {{"ok", false}, {"end", clockText(*dawn)},
-                    {"error", QStringLiteral("La última fase debe empezar antes del amanecer (%1). Ajusta su hora o elige una hora de día propia.").arg(clockText(*dawn))}};
+                    {"error", tr("The last phase must start before sunrise (%1). Adjust its time or choose a custom day start.").arg(clockText(*dawn))}};
             }
             continue;
         }
@@ -487,20 +488,20 @@ QVariantMap Controller::previewFor() const
         }
         return {{"ok", true}, {"date", date.toString(Qt::ISODate)},
             {"sunsetWarning", warning},
-            {"title", es.toString(date, QStringLiteral("dddd d 'de' MMMM"))},
+            {"title", QLocale::system().toString(date, tr("dddd d MMMM"))},
             {"end", clockText(window.end)},
             {"nextStart", Schedule::formatTime(effectiveProfile(date.addDays(1)).phases.first().minute)},
             {"period", clockText(window.start) + QStringLiteral(" → ") + clockText(window.end)},
             {"crossesMidnight", window.start.date() != window.end.date()}, {"segments", segments},
-            {"modeLabel", m_followKde ? "Amanecer de KDE" : "Horario propio"}};
+            {"modeLabel", m_followKde ? tr("KDE sunrise") : tr("Custom schedule")}};
     }
-    return {{"ok", false}, {"error", QStringLiteral("Esperando la previsión de KDE.")}};
+    return {{"ok", false}, {"error", tr("Waiting for KDE's forecast.")}};
 }
 
 void Controller::changed()
 {
     if (!m_dryRun && !m_settings->syncNow()) {
-        m_error = QStringLiteral("No se pudieron guardar los ajustes de LuzRoja.");
+        m_error = tr("Could not save LuzRoja's settings.");
     }
     refresh();
     emit profilesChanged();
@@ -517,7 +518,7 @@ bool Controller::setError(const QString &message)
 bool Controller::commitProfile(const Schedule::Profile &profile)
 {
     if (!Schedule::valid(profile)) {
-        return setError(QStringLiteral("Las fases deben tener horas distintas y quedar antes del final."));
+        return setError(tr("Phases must have different times and start before the end."));
     }
     m_profile = profile;
     if (!m_dryRun) {
@@ -551,7 +552,7 @@ void Controller::previewTemperature(int value)
         call->deleteLater();
         if (reply.isError() && m_previewActive) {
             stopPreview();
-            setError(QStringLiteral("KWin no pudo mostrar la vista previa de la temperatura."));
+            setError(tr("KWin could not show the temperature preview."));
         }
     });
 }
@@ -639,14 +640,14 @@ bool Controller::editPhaseTime(int index, const QString &text)
     auto profile = m_profile;
     const auto time = Schedule::parseTime(text);
     if (index < 0 || index >= profile.phases.size() || !time) {
-        return setError(QStringLiteral("Introduce la hora en formato HH:MM."));
+        return setError(tr("Enter the time as HH:MM."));
     }
     profile.phases[index].minute = *time;
     std::ranges::sort(profile.phases, {}, &Schedule::Phase::minute);
     if (m_followKde) {
         const auto end = Schedule::parseTime(previewFor().value("end").toString(), true);
         if (end && profile.phases.last().minute >= *end) {
-            return setError(QStringLiteral("La fase debe empezar antes del amanecer (%1).").arg(Schedule::formatTime(*end)));
+            return setError(tr("The phase must start before sunrise (%1).").arg(Schedule::formatTime(*end)));
         }
         if (profile.phases.last().minute >= profile.end) {
             profile.end = end.value_or(std::min(1440, profile.phases.last().minute + 60));
@@ -677,7 +678,7 @@ bool Controller::editEnd(const QString &text)
     auto profile = m_profile;
     const auto end = Schedule::parseTime(text, true);
     if (!end) {
-        return setError(QStringLiteral("Introduce el final en formato HH:MM."));
+        return setError(tr("Enter the end time as HH:MM."));
     }
     profile.end = *end;
     return commitProfile(profile);
@@ -699,7 +700,7 @@ int Controller::addPhase()
         }
     }
     if (index < 0) {
-        setError(QStringLiteral("No queda espacio para otra fase."));
+        setError(tr("There is no room for another phase."));
         return -1;
     }
     const int count = int(profile.phases.size());
@@ -750,12 +751,12 @@ void Controller::setAutostart(bool enabled)
                 "Exec=\"%1\" --tray\nIcon=redshift-status-on\nOnlyShowIn=KDE;\n").arg(executable).toUtf8();
             QSaveFile file(path);
             if (!file.open(QIODevice::WriteOnly) || file.write(entry) != entry.size() || !file.commit()) {
-                setError(QStringLiteral("No se pudo activar el inicio automático."));
+                setError(tr("Could not enable autostart."));
                 emit stateChanged();
                 return;
             }
         } else if (QFile::exists(path) && !QFile::remove(path)) {
-            setError(QStringLiteral("No se pudo desactivar el inicio automático."));
+            setError(tr("Could not disable autostart."));
             return;
         }
     }
@@ -795,7 +796,7 @@ void Controller::openKdeNightLight()
         if (error == QProcess::FailedToStart) {
             panel->deleteLater();
             resume();
-            setError(QStringLiteral("No se pudo abrir Luz nocturna de KDE."));
+            setError(tr("Could not open KDE Night Light."));
         }
     });
     panel->start(QStringLiteral("kcmshell6"), {QStringLiteral("kcm_nightlight")});

@@ -1,0 +1,46 @@
+Source: luzroja
+Section: kde
+Priority: optional
+Maintainer: 52mario72 <185701221+52mario72@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               ninja-build,
+               g++,
+               qt6-base-dev (>= 6.8),
+               qt6-declarative-dev,
+               qt6-tools-dev,
+               qt6-tools-dev-tools,
+               libkf6config-dev (>= 6.0),
+               libkf6statusnotifieritem-dev,
+               dbus-daemon,
+               libkf6config-bin,
+               qml6-module-org-kde-kirigami,
+               qml6-module-org-kde-qqc2desktopstyle | qml6-module-org-kde-qqc2-desktop-style
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/52mario72/modular-night-light
+Vcs-Browser: https://github.com/52mario72/modular-night-light
+Vcs-Git: https://github.com/52mario72/modular-night-light.git
+
+Package: luzroja
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         knighttime (>= 6.8~),
+         kwin-wayland (>= 4:6.8~),
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-window,
+         qml6-module-org-kde-kirigami,
+         qml6-module-org-kde-qqc2desktopstyle | qml6-module-org-kde-qqc2-desktop-style
+Recommends: systemsettings (>= 4:6.8~)
+Description: multi-phase Night Light scheduler for KDE Plasma
+ LuzRoja schedules several KDE Plasma Night Light temperatures over the
+ night on Wayland. It provides a timeline editor, live color previews and
+ an optional tray icon, and can follow KDE's sunset and sunrise times.
+ .
+ The interface follows the system language, with English and Spanish
+ included. The package installs the LuzRoja application and an external
+ System Settings module named "Modular Night Light" under Display and
+ Monitor, below the built-in Night Light page.

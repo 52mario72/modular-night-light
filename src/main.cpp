@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "controller.h"
+#include "i18n.h"
 
 #include <KStatusNotifierItem>
 #include <QApplication>
@@ -42,35 +43,36 @@ int main(int argc, char **argv)
     }
 
     QApplication app(argc, argv);
+    installTranslations(app);
     app.setApplicationName(QStringLiteral("LuzRoja"));
-    app.setApplicationVersion(QStringLiteral("0.1.0"));
+    app.setApplicationVersion(QStringLiteral(LUZROJA_VERSION));
     app.setDesktopFileName(appId);
     app.setWindowIcon(QIcon::fromTheme(iconName));
     app.setQuitOnLastWindowClosed(false);
 
     QCommandLineParser parser;
-    parser.setApplicationDescription(QStringLiteral("Programador de Luz nocturna de KDE Plasma"));
+    parser.setApplicationDescription(QCoreApplication::translate("main", "Multi-phase Night Light scheduler for KDE Plasma"));
     parser.addHelpOption();
     parser.addVersionOption();
-    const QCommandLineOption trayOption(QStringLiteral("tray"), QStringLiteral("Iniciar en la bandeja."));
-    const QCommandLineOption dryOption(QStringLiteral("dry-run"), QStringLiteral("Simular sin escribir ajustes."));
+    const QCommandLineOption trayOption(QStringLiteral("tray"), QCoreApplication::translate("main", "Start in the system tray."));
+    const QCommandLineOption dryOption(QStringLiteral("dry-run"), QCoreApplication::translate("main", "Simulate without writing settings."));
     const QCommandLineOption screenshotOption(QStringLiteral("screenshot"),
-        QStringLiteral("Guardar una captura de la simulación."), QStringLiteral("PNG"));
+        QCoreApplication::translate("main", "Save a screenshot of the simulation."), QStringLiteral("PNG"));
     const QCommandLineOption restoreOption(QStringLiteral("restore-kde"),
-        QStringLiteral("Restaurar KDE desde el registro de recuperación."));
+        QCoreApplication::translate("main", "Restore KDE from the recovery record."));
     parser.addOptions({trayOption, dryOption, screenshotOption, restoreOption});
     parser.process(app);
     const bool screenshot = parser.isSet(screenshotOption);
     const bool dryRun = screenshot || parser.isSet(dryOption);
     const bool restore = parser.isSet(restoreOption);
     if (restore && dryRun) {
-        qCritical("No se puede combinar --restore-kde con el modo de simulación.");
+        qCritical().noquote() << QCoreApplication::translate("main", "Cannot combine --restore-kde with simulation mode.");
         return 2;
     }
 
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
     if (runtime.isEmpty()) {
-        qCritical("No se encontró el directorio de sesión.");
+        qCritical().noquote() << QCoreApplication::translate("main", "Session runtime directory not found.");
         return 1;
     }
     const auto endpoint = runtime + QStringLiteral("/luzroja") + (dryRun ? QStringLiteral("-prueba") : QString{});
@@ -78,7 +80,7 @@ int main(int argc, char **argv)
     lock.setStaleLockTime(0);
     if (!screenshot && !lock.tryLock(1500)) {
         if (restore) {
-            qCritical("Cierra LuzRoja antes de restaurar KDE.");
+            qCritical().noquote() << QCoreApplication::translate("main", "Close LuzRoja before restoring KDE.");
             return 1;
         }
         QLocalSocket client;
@@ -176,11 +178,11 @@ int main(int argc, char **argv)
         tray->setStatus(KStatusNotifierItem::Active);
         tray->setStandardActionsEnabled(false);
         auto *menu = new QMenu;
-        menu->addAction(QStringLiteral("Abrir LuzRoja"), &app, show);
-        auto *toggle = menu->addAction(QStringLiteral("Aplicar programación"));
+        menu->addAction(QCoreApplication::translate("main", "Open LuzRoja"), &app, show);
+        auto *toggle = menu->addAction(QCoreApplication::translate("main", "Apply schedule"));
         toggle->setCheckable(true);
         QObject::connect(toggle, &QAction::triggered, &controller, &Controller::setActive);
-        menu->addAction(QStringLiteral("Salir"), &app, &QCoreApplication::quit);
+        menu->addAction(QCoreApplication::translate("main", "Quit"), &app, &QCoreApplication::quit);
         tray->setContextMenu(menu);
         QObject::connect(tray.get(), &KStatusNotifierItem::activateRequested, &app, show);
         QObject::connect(&controller, &Controller::stateChanged, tray.get(), [&controller, &tray, toggle] {

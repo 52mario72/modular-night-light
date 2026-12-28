@@ -27,7 +27,7 @@ int main(int argc, char **argv)
     const Schedule::Profile single{{{690, 4000}}, 720};
     const auto kde = Schedule::makePlan(single, friday, dawn);
     check(kde && kde->starts.first() == Schedule::localTime(friday, 690), "23:30 stays 23:30");
-    check(Schedule::label(0) == "Fase 1" && Schedule::label(4) == "Fase 5", "number all phases");
+    check(Schedule::label(0) == "Phase 1" && Schedule::label(4) == "Phase 5", "number all phases");
     check(Schedule::currentPhase(*kde, Schedule::localTime(friday, 370)) == -1, "day at sunset");
     check(Schedule::currentPhase(*kde, dawn.addSecs(-1)) == 0, "last phase until dawn");
     check(Schedule::currentPhase(*kde, dawn) == -1, "day starts at sunrise");

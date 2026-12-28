@@ -51,7 +51,7 @@ Item {
         return best
     }
     function name(i) {
-        return i === count ? "Día" : "Fase " + (i + 1)
+        return i === count ? qsTr("Day") : qsTr("Phase %1").arg(i + 1)
     }
     onOffsetsChanged: dragging = -1
 
@@ -86,7 +86,7 @@ Item {
                         color: "#201810"
                         font.bold: true
                         font.pixelSize: parent.width < 14 ? 10 : 12
-                        text: parent.width >= 56 ? (span.day ? "☀  Día" : bar.name(span.index))
+                        text: parent.width >= 56 ? (span.day ? "☀  " + qsTr("Day") : bar.name(span.index))
                                                  : (span.day ? "☀" : String(span.index + 1))
                         visible: parent.width >= implicitWidth + 1
                     }
@@ -171,7 +171,7 @@ Item {
         y: -height - 6
         text: pointer.selected >= 0
             ? bar.name(pointer.selected) + " · " + bar.clock(pointer.selected)
-                + (pointer.locked ? (pointer.selected === bar.count ? " · Amanecer de KDE" : " · Puesta de sol de KDE") : "")
+                + (pointer.locked ? " · " + (pointer.selected === bar.count ? qsTr("KDE sunrise") : qsTr("KDE sunset")) : "")
             : pointer.hoveredSpan >= 0
                 ? bar.name(pointer.hoveredSpan) + " · " + bar.clock(pointer.hoveredSpan)
                     + " → " + bar.clock(pointer.hoveredSpan + 1)

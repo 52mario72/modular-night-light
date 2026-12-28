@@ -1,5 +1,5 @@
 Name:           luzroja
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Multi-phase Night Light scheduler for KDE Plasma
 License:        GPL-2.0-or-later
@@ -11,8 +11,9 @@ BuildRequires:  gcc-c++
 BuildRequires:  ninja-build
 BuildRequires:  cmake(Qt6Core) >= 6.8
 BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6LinguistTools)
 BuildRequires:  cmake(Qt6Test)
-BuildRequires:  cmake(KF6Config) >= 6.33
+BuildRequires:  cmake(KF6Config) >= 6.0
 BuildRequires:  cmake(KF6StatusNotifierItem)
 BuildRequires:  /usr/bin/dbus-run-session
 BuildRequires:  /usr/bin/kwriteconfig6
@@ -29,8 +30,9 @@ Recommends:     plasma-systemsettings >= 6.8
 %description
 LuzRoja schedules multiple Night Light temperatures on KDE Plasma Wayland.
 It provides a timeline editor, live color previews and an optional tray
-icon, with sunset and sunrise times from KDE. The package also adds a
-Modular Night Light entry to System Settings.
+icon, with sunset and sunrise times from KDE. The interface follows the
+system language (English and Spanish are included). The package also adds
+a Modular Night Light entry to System Settings.
 
 %prep
 %autosetup
@@ -57,5 +59,6 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/io.github.luzroj
 %{_datadir}/metainfo/io.github.luzroja.LuzRoja.metainfo.xml
 
 %changelog
-* Mon Dec 28 2026 LuzRoja contributors - 0.1.0-1
-- Initial package for Fedora.
+* Mon Dec 28 2026 LuzRoja contributors - 0.2.0-1
+- Update to 0.2.0 with system-language support, Spanish translation and
+  expanded distribution packaging.

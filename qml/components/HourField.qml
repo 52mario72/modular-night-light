@@ -31,7 +31,7 @@ RowLayout {
         Keys.onUpPressed: hours.open()
     }
     Button {
-        objectName: "Elegir " + field.Accessible.name
+        objectName: qsTr("Select %1").arg(field.Accessible.name)
         Accessible.name: objectName
         icon.name: "arrow-down"
         Layout.preferredWidth: 30
@@ -57,7 +57,7 @@ RowLayout {
         }
         contentItem: ListView {
             id: list
-            objectName: "Horas de " + field.Accessible.name
+            objectName: qsTr("Hours for %1").arg(field.Accessible.name)
             clip: true
             model: 24
             boundsBehavior: Flickable.StopAtBounds

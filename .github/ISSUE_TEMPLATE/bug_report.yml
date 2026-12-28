@@ -1,51 +1,51 @@
-name: Informar de un problema / Report a problem
-description: Errores al instalar o usar LuzRoja con KDE Plasma
+name: Report a problem
+description: Problems installing or using LuzRoja with KDE Plasma
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Gracias por probar LuzRoja. Responde en español o inglés. / Thanks for testing LuzRoja. Answer in Spanish or English.
+      value: Thanks for testing LuzRoja. You can answer in English or Spanish.
   - type: input
     id: distro
     attributes:
-      label: Distribución y versión / Distribution and version
+      label: Distribution and version
       placeholder: CachyOS, Fedora 45, ...
     validations:
       required: true
   - type: input
     id: plasma
     attributes:
-      label: Versión de Plasma y KWin / Plasma and KWin version
-      description: Salida de `plasmashell --version` y `kwin_wayland --version`.
+      label: Plasma and KWin version
+      description: Output of `plasmashell --version` and `kwin_wayland --version`.
     validations:
       required: true
   - type: input
     id: app
     attributes:
-      label: Versión de LuzRoja / LuzRoja version
+      label: LuzRoja version
       placeholder: 0.1.0
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: Qué ocurrió / What happened
-      description: Describe el problema y lo que esperabas que ocurriera. Si puedes, adjunta una captura.
+      label: What happened
+      description: Describe what happened and what you expected. Attach a screenshot if helpful.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Pasos para reproducirlo / Steps to reproduce
+      label: Steps to reproduce
       placeholder: |
-        1. Abrir Ajustes del sistema → Pantalla y monitor → Modular Night Light
+        1. Open System Settings → Display & Monitor → Modular Night Light
         2. ...
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
-      label: Salida o registros / Output or logs
-      description: Si la app falla al abrirse, inicia `luzroja` desde una terminal y pega la salida. No incluyas contraseñas.
+      label: Output or logs
+      description: If the app fails to start, run `luzroja` in a terminal and paste the output.
       render: shell

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "schedule.h"
 
+#include <QCoreApplication>
 #include <QRegularExpression>
 #include <QTimeZone>
 #include <algorithm>
@@ -97,9 +98,9 @@ int temperature(const Profile &profile, int index, int day, int night)
 QString label(int index)
 {
     if (index < 0) {
-        return QStringLiteral("Día");
+        return QCoreApplication::translate("Schedule", "Day");
     }
-    return QStringLiteral("Fase %1").arg(index + 1);
+    return QCoreApplication::translate("Schedule", "Phase %1").arg(index + 1);
 }
 
 QString color(int temperature)

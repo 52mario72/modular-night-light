@@ -114,8 +114,8 @@ private slots:
         const auto preview = controller.previewFor();
         QCOMPARE(preview.value("period").toString(), QStringLiteral("23:30 → 07:15"));
         QCOMPARE(preview.value("nextStart").toString(), QStringLiteral("23:30"));
-        QCOMPARE(controller.state().value("label").toString(), QStringLiteral("Día"));
-        QCOMPARE(controller.state().value("nextLabel").toString(), QStringLiteral("Fase 1"));
+        QCOMPARE(controller.state().value("label").toString(), QStringLiteral("Day"));
+        QCOMPARE(controller.state().value("nextLabel").toString(), QStringLiteral("Phase 1"));
         QVERIFY(!controller.editEnd("22:30"));
     }
 
@@ -129,7 +129,7 @@ private slots:
         controller.refresh();
         controller.setSunset(true);
         QCOMPARE(controller.previewFor().value("period").toString(), QStringLiteral("18:15 → 00:00"));
-        QCOMPARE(controller.state().value("label").toString(), QStringLiteral("Fase 1"));
+        QCOMPARE(controller.state().value("label").toString(), QStringLiteral("Phase 1"));
         controller.setSunset(false);
         QCOMPARE(controller.previewFor().value("period").toString(), QStringLiteral("20:30 → 00:00"));
         for (int i = 0; i < 4; ++i)
@@ -158,12 +158,12 @@ private slots:
             QVERIFY(selector);
             QCOMPARE(selector->isVisible(), i == 0);
         }
-        auto *button = findItem(window->contentItem(), "Elegir Inicio de Fase 1");
+        auto *button = findItem(window->contentItem(), "Select Start of Phase 1");
         QVERIFY(button);
         QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,
                           button->mapToScene(button->boundingRect().center()).toPoint());
-        QTRY_VERIFY(findItem(window->contentItem(), "Horas de Inicio de Fase 1"));
-        auto *list = findItem(window->contentItem(), "Horas de Inicio de Fase 1");
+        QTRY_VERIFY(findItem(window->contentItem(), "Hours for Start of Phase 1"));
+        auto *list = findItem(window->contentItem(), "Hours for Start of Phase 1");
         QTRY_VERIFY(list->hasActiveFocus());
         QCOMPARE(list->property("count").toInt(), 24);
         QCOMPARE(list->property("currentIndex").toInt(), 20);
@@ -171,7 +171,7 @@ private slots:
         QTest::keyClick(window, Qt::Key_Return);
         const auto period = [&] { return controller.previewFor().value("period").toString(); };
         QTRY_COMPARE(period(), QStringLiteral("19:00 → 00:00"));
-        auto *field = findItem(window->contentItem(), "Inicio de Fase 1");
+        auto *field = findItem(window->contentItem(), "Start of Phase 1");
         QVERIFY(field);
         field->forceActiveFocus();
         QTest::keyClick(window, Qt::Key_A, Qt::ControlModifier);
@@ -239,7 +239,7 @@ private slots:
         QVERIFY(window);
         window->show();
         QVERIFY(QTest::qWaitForWindowExposed(window));
-        auto *slider = findItem(window->contentItem(), QStringLiteral("Temperatura de Fase 1"));
+        auto *slider = findItem(window->contentItem(), QStringLiteral("Phase 1 temperature"));
         QVERIFY(slider);
         const auto point = [slider](double fraction) {
             return slider->mapToScene({slider->width() * fraction, slider->height()/2}).toPoint();
@@ -259,7 +259,7 @@ private slots:
         QTRY_COMPARE(stored(), int(mock.values.last()));
         QTRY_COMPARE(mock.stops, 1);
 
-        auto *day = findItem(window->contentItem(), QStringLiteral("Temperatura de día"));
+        auto *day = findItem(window->contentItem(), QStringLiteral("Day temperature"));
         QVERIFY(day);
         const auto previous = mock.values.size();
         QTest::mouseClick(window, Qt::LeftButton, Qt::NoModifier,

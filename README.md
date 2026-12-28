@@ -1,57 +1,39 @@
-# LuzRoja
+# Modular Night Light
 
-[Español](#español) · [English](#english)
+**A daily schedule of screen temperatures for KDE Plasma on Wayland.**
 
-![LuzRoja en Plasma: cinco fases y vista previa diaria a 1000 K](docs/screenshots/luzroja.png)
+LuzRoja lets you start the evening with a mild tint and gradually switch to warmer settings through a series of phases. Drag the dividers on the 24-hour timeline to adjust the schedule, or move a temperature slider to preview the tint on your screen.
 
-## Español
+[Download](https://github.com/52mario72/modular-night-light/releases) · [Report an issue](https://github.com/52mario72/modular-night-light/issues) · [Build from source](#build-from-source)
 
-LuzRoja programa varias temperaturas para la **Luz nocturna de KDE Plasma en Wayland**. El mismo horario se aplica los siete días de la semana. El ejemplo llega a la última fase a las 23:00 y vuelve a la temperatura de día a medianoche.
+![LuzRoja showing five temperature phases and a 24-hour timeline](docs/screenshots/luzroja.png)
 
-La flecha junto a cada hora manual abre una lista de horas completas. Usa la rueda del ratón para recorrerla o escribe HH:MM directamente. Puedes vincular solo la primera fase a la puesta de sol de KDE. Si la hora solar altera el orden de las fases, se conserva la hora manual y aparece un aviso.
+## Install
 
-Arrastra las separaciones de la barra de 24 horas para ajustar fases contiguas. Los horarios se guardan al soltar. El amanecer automático se mantiene fijo; selecciona «Hora propia» para mover el inicio del día.
+Requires **Plasma 6.8 or later on Wayland**, with KWin and KNightTime. Download the package matching your distribution from [GitHub Releases](https://github.com/52mario72/modular-night-light/releases).
 
-Mueve un deslizador para probar el color en toda la pantalla, incluso en pausa. La vista previa de KWin termina 1,5 segundos después de soltarlo. Con «Usar temperaturas de KDE» activo, los controles de día y noche solo muestran la vista previa. Las fases intermedias se guardan al soltar. En simulación se desactiva la vista previa en pantalla.
+| Distribution | Install the downloaded package |
+| --- | --- |
+| Arch Linux and compatible systems such as CachyOS | `sudo pacman -U ./luzroja-*-x86_64.pkg.tar.zst` |
+| Fedora 45 | `sudo dnf install ./luzroja-*.fc45.x86_64.rpm` |
+| Other distributions | Build from source using your distribution's Qt and KDE packages. |
 
-Desde la ventana de ajustes puedes añadir, quitar o editar fases, tomar el horario de KDE como referencia o usar horas propias. Cada fase empieza a la hora indicada y dura hasta la siguiente. En la fila «Día», elige «Amanecer de KDE» u «Hora propia» para terminar la última fase. La temperatura diurna se mantiene hasta la próxima fase 1. Las referencias de KDE para el día y el último tramo se pueden sustituir por valores propios. Si quieres el rojo de 1000 K, ajusta la temperatura nocturna de KDE a 1000 K o elige ese valor en LuzRoja con las referencias desactivadas.
+After installation, open **System Settings → Display & Monitor → Modular Night Light**. The package automatically adds this entry **below Night Light**; it opens the LuzRoja window. **If System Settings was open during installation, close and reopen it.** You can also launch **LuzRoja** from the app menu or KRunner.
 
-Al abrir «Luz nocturna de KDE» desde LuzRoja, KDE recupera el control mientras editas los ajustes. Al cerrar el panel se reanudan las fases con las referencias actualizadas.
+## Set up your evening
 
-LuzRoja usa C++20, Qt Quick, Kirigami y KDE Frameworks. KWin aplica el color y su interruptor general manda. Al pausar o salir se restauran los ajustes de KDE que gestionaba LuzRoja. En la bandeja, la aplicación espera a la próxima fase y procesa las notificaciones de KDE; la ventana se carga al abrirla.
+- **Choose your phases.** Set a start time and temperature for each phase. The same schedule runs every day, including overnight.
+- **Follow the sun if you like.** Link the first phase to KDE sunset and the start of daytime to KDE sunrise, or enter your own times. If sunset would put phases out of order, LuzRoja keeps the custom start time and shows a warning.
+- **Preview before committing.** Move a slider to preview the temperature in KWin, even while the schedule is paused. The day and final-phase temperatures can follow KDE or use custom values.
+- **Run in the tray.** Enable tray autostart in the app. KWin's Night Light switch remains in charge. Pausing or quitting restores the settings LuzRoja managed.
 
-### Compilar y probar
+## Language
 
-Requiere Plasma 6.8 con KNightTime, Qt 6.8 o posterior y KConfig 6.33 o posterior. En Fedora, las dependencias de compilación principales son `gcc-c++`, `cmake`, `ninja-build`, `qt6-qtbase-devel`, `qt6-qtdeclarative-devel`, `kf6-kconfig-devel` y `kf6-kstatusnotifieritem-devel`. Para la interfaz se necesitan Kirigami y QQC2 Desktop Style.
+The interface follows your system language when the app starts. English and Spanish are included; other languages fall back to English. Restart LuzRoja after changing your desktop language.
 
-```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-ctest --test-dir build --output-on-failure
-./bin/luzroja --dry-run
-```
+## Build from source
 
-Ejecuta `./bin/luzroja` para aplicar la programación, o usa `--tray` para arrancar en la bandeja. Si se interrumpió el proceso y necesitas recuperar la configuración de KDE, cierra la instancia en ejecución y usa `./bin/luzroja --restore-kde`.
-
-## English
-
-LuzRoja schedules multiple **KDE Plasma Night Light** temperatures on Wayland. The same schedule applies every day. The example reaches the final phase at 23:00 and returns to the daytime temperature at midnight.
-
-Use the arrow beside a manual time to scroll through whole hours, or type HH:MM. You can link only the first phase to KDE sunset. If sunset would put phases out of order, the manual time stays in effect and a warning appears.
-
-Drag dividers on the 24-hour timeline to resize adjacent phases. Times are saved on release. To move the start of daytime, choose a custom time instead of automatic sunrise.
-
-Move a slider to preview the color on screen, even while paused. The KWin preview ends 1.5 seconds after release. With KDE temperatures enabled, day and night sliders only preview changes. Intermediate phase values are saved on release. Dry runs disable screen previews.
-
-The settings window lets you add, remove and edit phases. Each phase starts at the time you enter and lasts until the next one. In the day row, choose KDE sunrise or a custom time to end the last phase. Daytime temperature lasts until the next first phase. Daytime and final-phase temperatures follow KDE's defaults unless you select your own. For deep red at 1000 K, set KDE's night temperature to 1000 K or disable temperature inheritance and set it in LuzRoja.
-
-When you open KDE Night Light from LuzRoja, KDE controls the screen while you edit settings. Closing the panel resumes the schedule with the updated references.
-
-LuzRoja uses C++20, Qt Quick, Kirigami and KDE Frameworks. KWin applies the screen color and its master switch remains in charge. Pausing or quitting restores the KDE settings that LuzRoja managed. The tray app waits for the next transition and KDE notifications, and loads the settings window on demand.
-
-### Build and test
-
-Requires Plasma 6.8 with KNightTime, Qt 6.8 or later and KConfig 6.33 or later. On Fedora, the main build dependencies are `gcc-c++`, `cmake`, `ninja-build`, `qt6-qtbase-devel`, `qt6-qtdeclarative-devel`, `kf6-kconfig-devel` and `kf6-kstatusnotifieritem-devel`. The interface also requires Kirigami and QQC2 Desktop Style.
+Install a C++20 compiler, CMake 3.24+, Ninja, Qt 6.8+ (including Qt Linguist tools), KF6 KConfig and KStatusNotifierItem development packages, Kirigami, and QQC2 Desktop Style. The tests also need `dbus-run-session` and `kwriteconfig6`.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -60,30 +42,12 @@ ctest --test-dir build --output-on-failure
 ./bin/luzroja --dry-run
 ```
 
-Run `./bin/luzroja` to apply the schedule, or add `--tray` to start in the system tray. If the application was interrupted and you need to recover KDE's settings, close any running instance and use `./bin/luzroja --restore-kde`.
+For a system-wide install with the System Settings entry, configure with `-DCMAKE_INSTALL_PREFIX=/usr` and install with `sudo cmake --install build`, or use your distribution's package. Native installation provides access to KWin's session D-Bus service and installs the System Settings entry in Plasma's data directory.
 
-**License / Licencia:** GPL-2.0-or-later. See [LICENSE](LICENSE).
+## Troubleshooting
 
-## Distribución / Distribution
+- **No tint change?** Check that you are in a Plasma Wayland session and that KDE Night Light is enabled. `--dry-run` deliberately skips screen previews.
+- **Interrupted during a schedule?** Quit any running LuzRoja instance and run `luzroja --restore-kde` to restore the saved KDE settings.
+- **Reporting a bug?** Include your distribution, Plasma/KWin version, LuzRoja version, and steps to reproduce it.
 
-LuzRoja está en pruebas públicas para **KDE Plasma 6.8 o posterior en Wayland**. Los paquetes instalan **Modular Night Light** en **Ajustes del sistema → Pantalla y monitor**, además de la aplicación **LuzRoja** en el menú y en KRunner (`Alt+Espacio`). Si Ajustes del sistema ya estaba abierto al instalar, ciérralo y vuelve a abrirlo. La app permite activar el inicio en bandeja desde su ventana.
-
-Descargas en [GitHub Releases](https://github.com/52mario72/modular-night-light/releases):
-
-- **CachyOS y Arch Linux (x86_64):** descarga `luzroja-0.1.0-1-x86_64.pkg.tar.zst` y ejecuta `sudo pacman -U ./luzroja-0.1.0-1-x86_64.pkg.tar.zst`. Se compiló, instaló y probó en Arch Linux con Plasma 6.8.4. Para compilarlo tú mismo, coloca `luzroja-0.1.0.tar.gz` junto a [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) y ejecuta `makepkg -si` como usuario normal.
-- **Fedora 45 (x86_64):** descarga `luzroja-0.1.0-1.fc45.x86_64.rpm` y ejecuta `sudo dnf install ./luzroja-0.1.0-1.fc45.x86_64.rpm`. Se compiló e instaló en un entorno limpio de Fedora 45. Depende de las bibliotecas Qt de esa versión; para otras versiones de Fedora hay que compilar [`packaging/luzroja.spec`](packaging/luzroja.spec). Todavía no hay un repositorio COPR publicado.
-- **Otras distribuciones:** no hay un paquete nativo universal para Plasma. Compila desde el código fuente con las instrucciones de la sección anterior. Los archivos `.spec` y `PKGBUILD` sirven de referencia para empaquetar en otras familias.
-
-LuzRoja modifica la configuración de KWin y usa su D-Bus de Night Light; por eso se distribuye como paquete nativo y no como Flatpak aislado. Para llegar a más usuarios, el siguiente paso es publicar paquetes en repositorios de cada distribución y proponer la función a KDE para integrarla en Plasma.
-
-## Distribution
-
-LuzRoja is in public testing for **KDE Plasma 6.8 or later on Wayland**. Packages install **Modular Night Light** under **System Settings → Display & Monitor**, plus the **LuzRoja** app in the menu and KRunner (`Alt+Space`). If System Settings was already open during installation, reopen it. Tray autostart can be enabled from the app window.
-
-Downloads are on [GitHub Releases](https://github.com/52mario72/modular-night-light/releases):
-
-- **CachyOS and Arch Linux (x86_64):** download `luzroja-0.1.0-1-x86_64.pkg.tar.zst` and run `sudo pacman -U ./luzroja-0.1.0-1-x86_64.pkg.tar.zst`. It was built, installed and tested on Arch Linux with Plasma 6.8.4. To build it yourself, place `luzroja-0.1.0.tar.gz` alongside [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) and run `makepkg -si` as your regular user.
-- **Fedora 45 (x86_64):** download `luzroja-0.1.0-1.fc45.x86_64.rpm` and run `sudo dnf install ./luzroja-0.1.0-1.fc45.x86_64.rpm`. It was built and installed in a clean Fedora 45 environment. It depends on that release's Qt libraries; other Fedora releases must build [`packaging/luzroja.spec`](packaging/luzroja.spec). No COPR repository is published yet.
-- **Other distributions:** there is no universal native Plasma package. Build from source using the instructions above. The `.spec` and `PKGBUILD` are references for packaging in other distribution families.
-
-LuzRoja changes KWin configuration and uses KWin's Night Light D-Bus interface, so it is distributed as a native package rather than an isolated Flatpak. To reach more users, the next steps are distro repositories and proposing the feature to KDE for inclusion in Plasma.
+[GPL-2.0-or-later](LICENSE)

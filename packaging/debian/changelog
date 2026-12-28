@@ -1,0 +1,7 @@
+luzroja (0.2.0-1) unstable; urgency=medium
+
+  * New upstream release.
+  * Follow the system language automatically, with Spanish translations.
+  * Add packaging for Alpine Linux, openSUSE and Debian/Ubuntu.
+
+ -- 52mario72 <185701221+52mario72@users.noreply.github.com>  Mon, 28 Dec 2026 01:00:00 +0000

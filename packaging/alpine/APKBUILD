@@ -1,0 +1,35 @@
+# Contributor: 52mario72 <185701221+52mario72@users.noreply.github.com>
+# Maintainer: 52mario72 <185701221+52mario72@users.noreply.github.com>
+pkgname=luzroja
+pkgver=0.2.0
+pkgrel=0
+pkgdesc="Multi-phase Night Light scheduler for KDE Plasma"
+url="https://github.com/52mario72/modular-night-light"
+arch="all"
+license="GPL-2.0-or-later"
+depends="knighttime>=6.8 kwin>=6.8 kirigami qqc2-desktop-style"
+makedepends="cmake ninja qt6-qtbase-dev qt6-qtdeclarative-dev qt6-qttools-dev
+	kconfig-dev kstatusnotifieritem-dev"
+checkdepends="dbus kconfig kirigami qqc2-desktop-style"
+source="$pkgname-$pkgver.tar.gz::https://github.com/52mario72/modular-night-light/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$pkgname-$pkgver"
+
+build() {
+	cmake -S "$builddir" -B build -G Ninja \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DBUILD_TESTING=ON
+	cmake --build build
+}
+
+check() {
+	ctest --test-dir build --output-on-failure
+}
+
+package() {
+	DESTDIR="$pkgdir" cmake --install build
+}
+
+sha512sums="
+1285b76c3323dff26b54a66c728dcab94be41045b468f793af797a97db1e0fbe476f738f01e4298f1adc91963fd7c8b385578152e1de1561841f8fb6ae1a83d2  luzroja-0.2.0.tar.gz
+"

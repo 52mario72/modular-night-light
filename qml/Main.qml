@@ -54,11 +54,11 @@ ApplicationWindow {
             anchors.rightMargin: root.margin
             Kirigami.Heading {
                 level: 2
-                text: "Luz nocturna por fases"
+                text: qsTr("Night Light phases")
                 Layout.fillWidth: true
             }
             Switch {
-                text: root.s.active ? "Programación activa" : "En pausa"
+                text: root.s.active ? qsTr("Schedule active") : qsTr("Paused")
                 checked: root.s.active
                 onClicked: backend.setActive(checked)
             }
@@ -74,9 +74,9 @@ ApplicationWindow {
     }
     component Scale: RowLayout {
         Layout.fillWidth: true
-        Label { text: "Frío (sin filtro)"; opacity: 0.75 }
+        Label { text: qsTr("Cold (unfiltered)"); opacity: 0.75 }
         Item { Layout.fillWidth: true }
-        Label { text: "Cálido"; opacity: 0.75 }
+        Label { text: qsTr("Warm"); opacity: 0.75 }
     }
 
     ScrollView {
@@ -101,9 +101,9 @@ ApplicationWindow {
             Label {
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: root.s.dryRun ? "Simulación: los cambios no se guardan ni se aplican a la pantalla."
+                text: root.s.dryRun ? qsTr("Simulation: changes are not saved or applied to the screen.")
                     : root.s.control === "controlled" ? root.s.label + " · " + root.s.temperature + " K    —    " + root.s.nextChangeLabel + " · " + root.s.nextTemperature + " K"
-                    : root.s.controlLabel + ". Mueve un deslizador para probar la temperatura."
+                    : qsTr("%1. Move a slider to preview the temperature.").arg(root.s.controlLabel)
                 wrapMode: Text.WordWrap
             }
             // The same night wraps at midnight, like Plasma's 24-hour chart.
@@ -147,16 +147,16 @@ ApplicationWindow {
             Label {
                 visible: !root.preview.ok
                 Layout.fillWidth: true
-                text: root.preview.error || "Calculando el horario…"
+                text: root.preview.error || qsTr("Calculating schedule…")
                 horizontalAlignment: Text.AlignHCenter
             }
 
             Kirigami.Separator { Layout.fillWidth: true }
             RowLayout {
                 Layout.fillWidth: true
-                Caption { text: "Temperatura de día:" }
+                Caption { text: qsTr("Day temperature:") }
                 TempRow {
-                    description: "Temperatura de día"
+                    description: qsTr("Day temperature")
                     temperature: root.s.useKdeTemps ? root.s.kdeDayTemp : root.s.customDayTemp
                     previewOnly: root.s.useKdeTemps
                     onEdited: value => backend.setCustomDayTemp(value)
@@ -164,9 +164,9 @@ ApplicationWindow {
             }
             RowLayout {
                 Layout.fillWidth: true
-                Caption { text: "Temperatura de noche:" }
+                Caption { text: qsTr("Night temperature:") }
                 TempRow {
-                    description: "Temperatura de noche"
+                    description: qsTr("Night temperature")
                     temperature: root.s.useKdeTemps ? root.s.kdeNightTemp : root.s.customNightTemp
                     previewOnly: root.s.useKdeTemps
                     onEdited: value => backend.setCustomNightTemp(value)
@@ -175,7 +175,7 @@ ApplicationWindow {
             Scale { Layout.leftMargin: root.labelWidth + 6; Layout.rightMargin: 60 }
             CheckBox {
                 Layout.leftMargin: root.labelWidth
-                text: "Usar temperaturas de KDE"
+                text: qsTr("Use KDE temperatures")
                 checked: root.s.useKdeTemps
                 onClicked: backend.setUseKdeTemps(checked)
             }
@@ -185,15 +185,15 @@ ApplicationWindow {
                 wrapMode: Text.WordWrap
                 opacity: 0.8
                 text: root.s.useKdeTemps
-                      ? "Día y noche: solo vista previa. Desmarca la casilla para guardar valores propios."
-                      : "La temperatura de noche se usa en la última fase."
+                      ? qsTr("Day and night: preview only. Uncheck to save custom values.")
+                      : qsTr("The night temperature is used in the final phase.")
             }
             Kirigami.Separator { Layout.fillWidth: true }
             RowLayout {
                 Layout.fillWidth: true
-                Kirigami.Heading { level: 3; text: "Fases"; Layout.fillWidth: true }
+                Kirigami.Heading { level: 3; text: qsTr("Phases"); Layout.fillWidth: true }
                 Button {
-                    text: "Añadir fase"
+                    text: qsTr("Add phase")
                     icon.name: "list-add"
                     onClicked: backend.addPhase()
                 }
@@ -222,7 +222,7 @@ ApplicationWindow {
                     Label { text: phase.name; Layout.preferredWidth: 65 }
                     HourField {
                         visible: !phase.automatic
-                        Accessible.name: "Inicio de " + phase.name
+                        Accessible.name: qsTr("Start of %1").arg(phase.name)
                         clockValue: chart.dragging === phase.index ? chart.clock(phase.index) : phase.clockTime
                         onSubmitted: time => backend.editPhaseTime(phase.index, time)
                     }
@@ -237,7 +237,7 @@ ApplicationWindow {
                         text: "→ " + (chart.count > phase.index ? chart.clock(phase.index + 1) : "—")
                     }
                     TempRow {
-                        description: "Temperatura de " + phase.name
+                        description: qsTr("%1 temperature").arg(phase.name)
                         temperature: phase.temp
                         previewOnly: phase.tempLocked
                         onEdited: value => backend.editPhaseTemp(phase.index, value)
@@ -246,8 +246,8 @@ ApplicationWindow {
                         visible: phase.index === 0
                         objectName: "sunsetSelector" + phase.index
                         Layout.preferredWidth: 165
-                        Accessible.name: "Horario de " + phase.name
-                        model: ["Hora propia", "Puesta de sol de KDE"]
+                        Accessible.name: qsTr("Schedule for %1").arg(phase.name)
+                        model: [qsTr("Custom time"), qsTr("KDE sunset")]
                         currentIndex: phase.automatic ? 1 : 0
                         onActivated: backend.setSunset(currentIndex === 1)
                     }
@@ -255,7 +255,7 @@ ApplicationWindow {
                         icon.name: "list-remove"
                         flat: true
                         enabled: phase.removable
-                        Accessible.name: "Quitar " + phase.name
+                        Accessible.name: qsTr("Remove %1").arg(phase.name)
                         ToolTip.visible: hovered
                         ToolTip.text: Accessible.name
                         onClicked: backend.removePhase(phase.index)
@@ -265,10 +265,10 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Rectangle { implicitWidth: 12; implicitHeight: 12; radius: 6; color: root.s.dayColor }
-                Label { text: "Día"; Layout.preferredWidth: 65 }
+                Label { text: qsTr("Day"); Layout.preferredWidth: 65 }
                 HourField {
                     visible: !root.kdeHours
-                    Accessible.name: "Inicio del día"
+                    Accessible.name: qsTr("Start of day")
                     clockValue: chart.dragging === chart.count ? chart.clock(chart.count) : root.endTime
                     onSubmitted: time => backend.editEnd(time)
                 }
@@ -279,20 +279,20 @@ ApplicationWindow {
                     text: root.preview.end || "—"
                 }
                 Label {
-                    text: "→ " + (chart.dragging === 0 ? chart.clock(0) : (root.preview.nextStart || "—")) + "  (fase 1)"
+                    text: qsTr("→ %1  (phase 1)").arg(chart.dragging === 0 ? chart.clock(0) : (root.preview.nextStart || "—"))
                 }
                 Item { Layout.fillWidth: true }
                 ComboBox {
                     Layout.preferredWidth: 165
-                    Accessible.name: "Inicio del día"
-                    model: ["Hora propia", "Amanecer de KDE"]
+                    Accessible.name: qsTr("Start of day")
+                    model: [qsTr("Custom time"), qsTr("KDE sunrise")]
                     currentIndex: root.kdeHours ? 1 : 0
                     onActivated: backend.setScheduleMode(currentIndex ? "kde" : "own")
                 }
                 Button {
                     visible: root.kdeHours
                     icon.name: "configure"
-                    Accessible.name: "Configurar el amanecer de KDE"
+                    Accessible.name: qsTr("Configure KDE sunrise")
                     ToolTip.visible: hovered
                     ToolTip.text: Accessible.name
                     onClicked: backend.openKdeNightTime()
@@ -300,7 +300,7 @@ ApplicationWindow {
             }
             Kirigami.Separator { Layout.fillWidth: true }
             CheckBox {
-                text: "Iniciar en la bandeja al entrar en Plasma"
+                text: qsTr("Start in the tray when Plasma starts")
                 checked: root.s.autostart
                 onClicked: backend.setAutostart(checked)
             }
@@ -314,18 +314,18 @@ ApplicationWindow {
             anchors.leftMargin: root.margin
             anchors.rightMargin: root.margin
             Button {
-                text: "Restablecer fases"
+                text: qsTr("Reset phases")
                 icon.name: "edit-undo"
                 onClicked: reset.open()
             }
             Item { Layout.fillWidth: true }
             Button {
-                text: "Luz nocturna de KDE"
+                text: qsTr("KDE Night Light")
                 enabled: !root.s.editingKde
                 icon.name: "configure"
                 onClicked: backend.openKdeNightLight()
             }
-            Button { text: "Cerrar"; icon.name: "window-close"; onClicked: root.close() }
+            Button { text: qsTr("Close"); icon.name: "window-close"; onClicked: root.close() }
         }
     }
     Dialog {
@@ -333,7 +333,7 @@ ApplicationWindow {
         anchors.centerIn: Overlay.overlay
         parent: Overlay.overlay
         modal: true
-        title: "¿Restablecer las fases?"
+        title: qsTr("Reset phases?")
         standardButtons: Dialog.Ok | Dialog.Cancel
         onAccepted: backend.resetProfile()
     }

@@ -7,5 +7,5 @@ for build_dir in "$project_dir/build" "$project_dir/.dev/build"; do
         exec "$build_dir/luzroja" "$@"
     fi
 done
-printf '%s\n' 'Primero compila LuzRoja con CMake; consulta README.md.' >&2
+printf '%s\n' 'Build LuzRoja with CMake first; see README.md.' >&2
 exit 1
