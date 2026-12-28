@@ -15,7 +15,8 @@ Requires **Plasma 6.8 or later on Wayland**, with KWin and KNightTime. Download 
 | Distribution | Install the downloaded package |
 | --- | --- |
 | Arch Linux and compatible systems such as CachyOS | `sudo pacman -U ./luzroja-*-x86_64.pkg.tar.zst` |
-| Fedora 45 | `sudo dnf install ./luzroja-*.fc45.x86_64.rpm` |
+| Fedora 44 and 45 (x86_64) | `sudo dnf install ./luzroja-0.2.0-1.fcXX.x86_64.rpm` (replace `XX` with your Fedora version) |
+| Alpine Edge (x86_64) | Install the release signing key in `/etc/apk/keys/`, then run `sudo apk add ./luzroja-0.2.0-r0.apk` |
 | Debian sid with Plasma 6.8 from experimental (amd64) | `sudo apt install ./luzroja_0.2.0-1_amd64.deb` |
 | Other distributions | Build from source using your distribution's Qt and KDE packages. |
 
