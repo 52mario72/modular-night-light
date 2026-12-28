@@ -11,7 +11,7 @@ optdepends=('systemsettings: Modular Night Light entry in Display & Monitor')
 makedepends=('cmake' 'ninja')
 checkdepends=('dbus')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('50b88c1dd51183fc6a69af2988e73f687e04ee2103611f2c0abd4a9688802e99')
+sha256sums=('9db5658321afce03c758880696b58ab79ea8c2296dee9fc1a0ddfbbb2dc2f4ae')
 
 build() {
     cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \

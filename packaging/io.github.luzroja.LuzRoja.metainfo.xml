@@ -11,7 +11,16 @@
     <p>LuzRoja adds a daily schedule with several temperature phases to KDE Plasma's Night Light on Wayland. Edit the phases on a timeline, preview temperatures on screen and optionally follow KDE's sunset and sunrise times.</p>
     <p xml:lang="es">LuzRoja añade a la Luz nocturna de KDE Plasma en Wayland un horario diario con varias fases de temperatura. Edita las fases en una línea de tiempo, previsualiza la temperatura en pantalla y, si quieres, sigue la puesta de sol y el amanecer de KDE.</p>
   </description>
+  <url type="homepage">https://github.com/52mario72/modular-night-light</url>
+  <url type="bugtracker">https://github.com/52mario72/modular-night-light/issues</url>
   <launchable type="desktop-id">io.github.luzroja.LuzRoja.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/52mario72/modular-night-light/main/docs/screenshots/luzroja.png</image>
+      <caption>LuzRoja schedule editor</caption>
+      <caption xml:lang="es">Editor de fases de LuzRoja</caption>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="0.1.0" date="2026-12-28"/>
   </releases>

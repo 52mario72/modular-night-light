@@ -46,7 +46,7 @@ Modular Night Light entry to System Settings.
 %ctest
 desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.luzroja.LuzRoja.desktop
 desktop-file-validate %{buildroot}%{_datadir}/plasma/systemsettings/externalmodules/kcm_modularnightlight.desktop
-appstreamcli validate --no-net --override=url-homepage-missing=info %{buildroot}%{_datadir}/metainfo/io.github.luzroja.LuzRoja.metainfo.xml
+appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/io.github.luzroja.LuzRoja.metainfo.xml
 
 %files
 %license LICENSE

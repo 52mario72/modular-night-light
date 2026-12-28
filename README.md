@@ -66,10 +66,24 @@ Run `./bin/luzroja` to apply the schedule, or add `--tray` to start in the syste
 
 ## Distribución / Distribution
 
-En **Plasma 6.8 o posterior**, el paquete añade **Modular Night Light** a **Ajustes del sistema → Pantalla y monitor**. También puedes buscar **LuzRoja** en el menú de aplicaciones o en KRunner (`Alt+Espacio`). La app permite habilitar el inicio en bandeja desde su ventana.
+LuzRoja está en pruebas públicas para **KDE Plasma 6.8 o posterior en Wayland**. Los paquetes instalan **Modular Night Light** en **Ajustes del sistema → Pantalla y monitor**, además de la aplicación **LuzRoja** en el menú y en KRunner (`Alt+Espacio`). Si Ajustes del sistema ya estaba abierto al instalar, ciérralo y vuelve a abrirlo. La app permite activar el inicio en bandeja desde su ventana.
 
-Fedora usa el RPM preparado con [`packaging/luzroja.spec`](packaging/luzroja.spec). En CachyOS y Arch Linux, el paquete nativo se instala con `sudo pacman -U ./luzroja-0.1.0-1-x86_64.pkg.tar.zst`. Para compilarlo localmente, coloca el archivo fuente `luzroja-0.1.0.tar.gz` junto al [`PKGBUILD`](packaging/arch/PKGBUILD) y ejecuta `makepkg -si` como usuario normal.
+Descargas en [GitHub Releases](https://github.com/52mario72/modular-night-light/releases):
 
-On **Plasma 6.8 or later**, the package adds **Modular Night Light** under **System Settings → Display & Monitor**. You can also search for **LuzRoja** in the application launcher or KRunner (`Alt+Space`). Enable tray autostart from the app window.
+- **CachyOS y Arch Linux (x86_64):** descarga `luzroja-0.1.0-1-x86_64.pkg.tar.zst` y ejecuta `sudo pacman -U ./luzroja-0.1.0-1-x86_64.pkg.tar.zst`. Se compiló, instaló y probó en Arch Linux con Plasma 6.8.4. Para compilarlo tú mismo, coloca `luzroja-0.1.0.tar.gz` junto a [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) y ejecuta `makepkg -si` como usuario normal.
+- **Fedora 45 (x86_64):** descarga `luzroja-0.1.0-1.fc45.x86_64.rpm` y ejecuta `sudo dnf install ./luzroja-0.1.0-1.fc45.x86_64.rpm`. Se compiló e instaló en un entorno limpio de Fedora 45. Depende de las bibliotecas Qt de esa versión; para otras versiones de Fedora hay que compilar [`packaging/luzroja.spec`](packaging/luzroja.spec). Todavía no hay un repositorio COPR publicado.
+- **Otras distribuciones:** no hay un paquete nativo universal para Plasma. Compila desde el código fuente con las instrucciones de la sección anterior. Los archivos `.spec` y `PKGBUILD` sirven de referencia para empaquetar en otras familias.
 
-Fedora uses the RPM built from [`packaging/luzroja.spec`](packaging/luzroja.spec). On CachyOS and Arch Linux, install the native package with `sudo pacman -U ./luzroja-0.1.0-1-x86_64.pkg.tar.zst`. To build it locally, place `luzroja-0.1.0.tar.gz` alongside the [`PKGBUILD`](packaging/arch/PKGBUILD) and run `makepkg -si` as your regular user.
+LuzRoja modifica la configuración de KWin y usa su D-Bus de Night Light; por eso se distribuye como paquete nativo y no como Flatpak aislado. Para llegar a más usuarios, el siguiente paso es publicar paquetes en repositorios de cada distribución y proponer la función a KDE para integrarla en Plasma.
+
+## Distribution
+
+LuzRoja is in public testing for **KDE Plasma 6.8 or later on Wayland**. Packages install **Modular Night Light** under **System Settings → Display & Monitor**, plus the **LuzRoja** app in the menu and KRunner (`Alt+Space`). If System Settings was already open during installation, reopen it. Tray autostart can be enabled from the app window.
+
+Downloads are on [GitHub Releases](https://github.com/52mario72/modular-night-light/releases):
+
+- **CachyOS and Arch Linux (x86_64):** download `luzroja-0.1.0-1-x86_64.pkg.tar.zst` and run `sudo pacman -U ./luzroja-0.1.0-1-x86_64.pkg.tar.zst`. It was built, installed and tested on Arch Linux with Plasma 6.8.4. To build it yourself, place `luzroja-0.1.0.tar.gz` alongside [`packaging/arch/PKGBUILD`](packaging/arch/PKGBUILD) and run `makepkg -si` as your regular user.
+- **Fedora 45 (x86_64):** download `luzroja-0.1.0-1.fc45.x86_64.rpm` and run `sudo dnf install ./luzroja-0.1.0-1.fc45.x86_64.rpm`. It was built and installed in a clean Fedora 45 environment. It depends on that release's Qt libraries; other Fedora releases must build [`packaging/luzroja.spec`](packaging/luzroja.spec). No COPR repository is published yet.
+- **Other distributions:** there is no universal native Plasma package. Build from source using the instructions above. The `.spec` and `PKGBUILD` are references for packaging in other distribution families.
+
+LuzRoja changes KWin configuration and uses KWin's Night Light D-Bus interface, so it is distributed as a native package rather than an isolated Flatpak. To reach more users, the next steps are distro repositories and proposing the feature to KDE for inclusion in Plasma.

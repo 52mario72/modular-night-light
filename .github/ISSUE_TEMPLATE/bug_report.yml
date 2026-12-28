@@ -1,0 +1,51 @@
+name: Informar de un problema / Report a problem
+description: Errores al instalar o usar LuzRoja con KDE Plasma
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Gracias por probar LuzRoja. Responde en español o inglés. / Thanks for testing LuzRoja. Answer in Spanish or English.
+  - type: input
+    id: distro
+    attributes:
+      label: Distribución y versión / Distribution and version
+      placeholder: CachyOS, Fedora 45, ...
+    validations:
+      required: true
+  - type: input
+    id: plasma
+    attributes:
+      label: Versión de Plasma y KWin / Plasma and KWin version
+      description: Salida de `plasmashell --version` y `kwin_wayland --version`.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Versión de LuzRoja / LuzRoja version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué ocurrió / What happened
+      description: Describe el problema y lo que esperabas que ocurriera. Si puedes, adjunta una captura.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo / Steps to reproduce
+      placeholder: |
+        1. Abrir Ajustes del sistema → Pantalla y monitor → Modular Night Light
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Salida o registros / Output or logs
+      description: Si la app falla al abrirse, inicia `luzroja` desde una terminal y pega la salida. No incluyas contraseñas.
+      render: shell
