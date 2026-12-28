@@ -10,13 +10,16 @@ LuzRoja lets you start the evening with a mild tint and gradually switch to warm
 
 ## Install
 
-Requires **Plasma 6.8 or later on Wayland**, with KWin and KNightTime. Download the package matching your distribution from [GitHub Releases](https://github.com/52mario72/modular-night-light/releases).
+Requires **Plasma 6.8 or later on Wayland**, with KWin and KNightTime. Download the package matching your distribution from [GitHub Releases](https://github.com/52mario72/modular-night-light/releases/tag/v0.2.0).
 
 | Distribution | Install the downloaded package |
 | --- | --- |
 | Arch Linux and compatible systems such as CachyOS | `sudo pacman -U ./luzroja-*-x86_64.pkg.tar.zst` |
 | Fedora 45 | `sudo dnf install ./luzroja-*.fc45.x86_64.rpm` |
+| Debian sid with Plasma 6.8 from experimental (amd64) | `sudo apt install ./luzroja_0.2.0-1_amd64.deb` |
 | Other distributions | Build from source using your distribution's Qt and KDE packages. |
+
+The Debian package requires a system already running the Plasma 6.8 stack from experimental. Stock Debian sid and Kubuntu 26.10 did not meet that requirement when this release was tested.
 
 After installation, open **System Settings → Display & Monitor → Modular Night Light**. The package automatically adds this entry **below Night Light**; it opens the LuzRoja window. **If System Settings was open during installation, close and reopen it.** You can also launch **LuzRoja** from the app menu or KRunner.
 
