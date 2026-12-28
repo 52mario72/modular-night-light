@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Modular Night Light
+Comment=Open the multi-phase Night Light scheduler for KDE Plasma
+Comment[es]=Abrir el programador de Luz nocturna por fases para KDE Plasma
+Exec=luzroja
+TryExec=luzroja
+Icon=redshift-status-on
+Terminal=false
+NoDisplay=true
+X-KDE-ServiceTypes=SystemSettingsExternalApp
+X-KDE-System-Settings-Parent-Category=display
+X-KDE-Weight=71

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.luzroja.LuzRoja</id>
+  <name>LuzRoja</name>
+  <summary>Schedule Night Light temperature phases for KDE Plasma</summary>
+  <summary xml:lang="es">Programa la temperatura de la Luz nocturna de KDE Plasma por fases</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <developer id="io.github.luzroja"><name>LuzRoja contributors</name></developer>
+  <description>
+    <p>LuzRoja adds a daily schedule with several temperature phases to KDE Plasma's Night Light on Wayland. Edit the phases on a timeline, preview temperatures on screen and optionally follow KDE's sunset and sunrise times.</p>
+    <p xml:lang="es">LuzRoja añade a la Luz nocturna de KDE Plasma en Wayland un horario diario con varias fases de temperatura. Edita las fases en una línea de tiempo, previsualiza la temperatura en pantalla y, si quieres, sigue la puesta de sol y el amanecer de KDE.</p>
+  </description>
+  <launchable type="desktop-id">io.github.luzroja.LuzRoja.desktop</launchable>
+  <releases>
+    <release version="0.1.0" date="2026-12-28"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

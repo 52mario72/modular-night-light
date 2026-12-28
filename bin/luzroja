@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+set -eu
+project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+for build_dir in "$project_dir/build" "$project_dir/.dev/build"; do
+    if [ -x "$build_dir/luzroja" ]; then
+        exec "$build_dir/luzroja" "$@"
+    fi
+done
+printf '%s\n' 'Primero compila LuzRoja con CMake; consulta README.md.' >&2
+exit 1

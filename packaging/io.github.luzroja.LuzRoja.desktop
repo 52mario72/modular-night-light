@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=LuzRoja
+GenericName=Modular Night Light
+GenericName[es]=Programador de Luz nocturna
+Comment=Schedule multiple KDE Night Light temperatures
+Comment[es]=Programa varias temperaturas para la Luz nocturna de KDE
+Exec=luzroja
+TryExec=luzroja
+Icon=redshift-status-on
+Terminal=false
+Keywords=Night Light;Modular Night Light;Screen;Temperature;
+Keywords[es]=Luz nocturna;Modular Night Light;Pantalla;Temperatura;
+Categories=Settings;DesktopSettings;Qt;KDE;

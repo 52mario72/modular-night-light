@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+pkgname=luzroja
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Multi-phase Night Light scheduler for KDE Plasma'
+arch=('x86_64')
+license=('GPL-2.0-or-later')
+depends=('qt6-base>=6.8' 'qt6-declarative' 'kconfig>=6.33' 'kstatusnotifieritem'
+         'kirigami' 'qqc2-desktop-style' 'kwin>=6.8' 'knighttime>=6.8')
+optdepends=('systemsettings: Modular Night Light entry in Display & Monitor')
+makedepends=('cmake' 'ninja')
+checkdepends=('dbus')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('50b88c1dd51183fc6a69af2988e73f687e04ee2103611f2c0abd4a9688802e99')
+
+build() {
+    cmake -S "$srcdir/$pkgname-$pkgver" -B "$srcdir/build" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "$srcdir/build"
+}
+
+check() {
+    ctest --test-dir "$srcdir/build" --output-on-failure
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+}
